@@ -1,0 +1,15 @@
+{
+  "title": "Backend Engineer",
+  "title_variants": ["Software Engineer", "Python Developer", "Backend Developer"],
+  "must_have_skills": ["Python", "Django"],
+  "nice_to_have_skills": ["PostgreSQL", "AWS", "Docker"],
+  "country": "India",
+  "cities": ["Pune"],
+  "min_years_experience": 3,
+  "max_years_experience": 8,
+  "remote_ok": false,
+  "salary_band": "12-20 LPA",
+  "exclude_companies": [],
+  "summary": "Early-stage fintech in Pune hiring a backend engineer to build and scale Django APIs on PostgreSQL.",
+  "open_questions": []
+}

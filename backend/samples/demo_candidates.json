@@ -1,0 +1,78 @@
+{
+  "_note": "Fictional people and companies for demo mode only. Not real profiles.",
+  "candidates": [
+    {"source": "demo", "source_id": "demo-01", "name": "Aarav Deshpande", "headline": "Senior Backend Engineer | Python, Django, PostgreSQL",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 6, "github_login": "aarav-dev",
+     "current_roles": [{"title": "Senior Backend Engineer", "company": "Paysetu (demo)", "start_date": "2022-02"}],
+     "past_roles": [{"title": "Software Engineer", "company": "Kodelabs (demo)", "start_date": "2019-07", "end_date": "2022-01"}],
+     "education": [{"school": "Pune Institute of Technology (demo)", "degree": "B.E.", "field_of_study": "Computer Engineering"}],
+     "skills": ["Python", "Django", "PostgreSQL", "Docker", "AWS", "Celery"]},
+    {"source": "demo", "source_id": "demo-02", "name": "Meera Joshi", "headline": "Backend Developer | Python, FastAPI",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 4, "github_login": "meeraj-codes",
+     "current_roles": [{"title": "Backend Developer", "company": "Fleetwise (demo)", "start_date": "2023-01"}],
+     "past_roles": [{"title": "Associate Engineer", "company": "Infobridge (demo)", "start_date": "2021-06", "end_date": "2022-12"}],
+     "education": [{"school": "Savitribai Phule University (demo)", "degree": "B.Tech", "field_of_study": "IT"}],
+     "skills": ["Python", "FastAPI", "PostgreSQL", "Redis"]},
+    {"source": "demo", "source_id": "demo-03", "name": "Kabir Malhotra", "headline": "Django Developer",
+     "location": "Mumbai, Maharashtra, India", "years_of_experience": 5,
+     "current_roles": [{"title": "Django Developer", "company": "Cartly (demo)", "start_date": "2021-09"}],
+     "past_roles": [], "education": [{"school": "Mumbai College of Engineering (demo)", "degree": "B.E."}],
+     "skills": ["Python", "Django", "MySQL", "AWS"]},
+    {"source": "demo", "source_id": "demo-04", "name": "Sneha Kulkarni", "headline": "Lead Software Engineer | Python, Django, AWS",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 9, "github_login": "sneha-k",
+     "current_roles": [{"title": "Lead Software Engineer", "company": "Ledgerly (demo)", "start_date": "2020-03"}],
+     "past_roles": [{"title": "Senior Software Engineer", "company": "Tekmint (demo)", "start_date": "2016-08", "end_date": "2020-02"}],
+     "education": [{"school": "College of Engineering Pune (demo)", "degree": "M.Tech", "field_of_study": "Computer Science"}],
+     "skills": ["Python", "Django", "AWS", "PostgreSQL", "Kubernetes"]},
+    {"source": "demo", "source_id": "demo-05", "name": "Rohan Patil", "headline": "Software Engineer | Python, Django",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 2,
+     "current_roles": [{"title": "Software Engineer", "company": "Bytecraft (demo)", "start_date": "2024-07"}],
+     "past_roles": [], "education": [{"school": "MIT Academy of Engineering (demo)", "degree": "B.Tech"}],
+     "skills": ["Python", "Django", "SQL"]},
+    {"source": "demo", "source_id": "demo-06", "name": "Ishita Rao", "headline": "Frontend Engineer | React, TypeScript",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 5,
+     "current_roles": [{"title": "Frontend Engineer", "company": "Shopverse (demo)", "start_date": "2021-04"}],
+     "past_roles": [], "education": [{"school": "Symbiosis Institute of Technology (demo)", "degree": "B.Tech"}],
+     "skills": ["React", "TypeScript", "Next.js", "CSS"]},
+    {"source": "demo", "source_id": "demo-07", "name": "Vikram Nair", "headline": "Python Developer",
+     "location": "Bengaluru, Karnataka, India", "years_of_experience": 7, "github_login": "vnair-py",
+     "current_roles": [{"title": "Python Developer", "company": "Dataloom (demo)", "start_date": "2019-11"}],
+     "past_roles": [], "education": [{"school": "RV College of Engineering (demo)", "degree": "B.E."}],
+     "skills": ["Python", "Flask", "PostgreSQL", "Docker"]},
+    {"source": "demo", "source_id": "demo-08", "name": "Ananya Sawant", "headline": "Java Backend Engineer | Spring Boot",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 5,
+     "current_roles": [{"title": "Backend Engineer", "company": "Finomatic (demo)", "start_date": "2022-05"}],
+     "past_roles": [], "education": [{"school": "VIT Pune (demo)", "degree": "B.Tech"}],
+     "skills": ["Java", "Spring", "MySQL", "Kafka"]},
+    {"source": "demo", "source_id": "demo-09", "name": "Farhan Shaikh", "headline": "Backend Engineer",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 3,
+     "current_roles": [{"title": "Backend Engineer", "company": "Quickserve (demo)", "start_date": "2023-03"}],
+     "past_roles": [], "education": [{"school": "AISSMS College (demo)", "degree": "B.E."}],
+     "skills": []},
+    {"source": "demo", "source_id": "demo-10", "name": "Neha Bhosale", "headline": "Full Stack Developer | Node.js, React",
+     "location": "Pune, Maharashtra, India", "years_of_experience": 4,
+     "current_roles": [{"title": "Full Stack Developer", "company": "Tripnest (demo)", "start_date": "2022-08"}],
+     "past_roles": [], "education": [{"school": "PICT (demo)", "degree": "B.E."}],
+     "skills": ["Node.js", "React", "MongoDB", "Docker"]}
+  ],
+  "github": {
+    "aarav-dev": {"profile": {"html_url": "https://github.com/aarav-dev", "bio": "Backend engineer. Payments, APIs, queues.", "public_repos": 24, "followers": 61, "created_at": "2017-05-02T00:00:00Z"},
+      "repos": [
+        {"name": "upi-reconciler", "description": "Django service that reconciles UPI settlements against a PostgreSQL ledger", "language": "Python", "stargazers_count": 142, "forks_count": 21, "pushed_at": "2026-10-28T00:00:00Z", "html_url": "https://github.com/aarav-dev/upi-reconciler", "topics": ["django", "postgresql"]},
+        {"name": "celery-docker-starter", "description": "Docker Compose template for Celery + Redis workers", "language": "Dockerfile", "stargazers_count": 37, "forks_count": 9, "pushed_at": "2026-07-14T00:00:00Z", "html_url": "https://github.com/aarav-dev/celery-docker-starter", "topics": ["docker"]}
+      ]},
+    "meeraj-codes": {"profile": {"html_url": "https://github.com/meeraj-codes", "bio": "APIs and data pipelines.", "public_repos": 15, "followers": 22, "created_at": "2019-02-11T00:00:00Z"},
+      "repos": [
+        {"name": "fleet-tracker-api", "description": "FastAPI + PostgreSQL service for live vehicle tracking", "language": "Python", "stargazers_count": 58, "forks_count": 7, "pushed_at": "2026-11-02T00:00:00Z", "html_url": "https://github.com/meeraj-codes/fleet-tracker-api", "topics": ["fastapi"]}
+      ]},
+    "sneha-k": {"profile": {"html_url": "https://github.com/sneha-k", "bio": "Building ledgers and teams.", "public_repos": 31, "followers": 118, "created_at": "2014-09-20T00:00:00Z"},
+      "repos": [
+        {"name": "django-audit-trail", "description": "Drop-in Django app for immutable audit logs on PostgreSQL", "language": "Python", "stargazers_count": 310, "forks_count": 44, "pushed_at": "2026-09-30T00:00:00Z", "html_url": "https://github.com/sneha-k/django-audit-trail", "topics": ["django"]},
+        {"name": "eks-terraform-blueprint", "description": "Terraform blueprint for AWS EKS clusters", "language": "HCL", "stargazers_count": 74, "forks_count": 12, "pushed_at": "2026-05-19T00:00:00Z", "html_url": "https://github.com/sneha-k/eks-terraform-blueprint", "topics": ["aws", "kubernetes"]}
+      ]},
+    "vnair-py": {"profile": {"html_url": "https://github.com/vnair-py", "bio": "Python tinkerer.", "public_repos": 9, "followers": 12, "created_at": "2018-03-03T00:00:00Z"},
+      "repos": [
+        {"name": "flask-invoice", "description": "Small Flask app for GST invoices", "language": "Python", "stargazers_count": 11, "forks_count": 2, "pushed_at": "2026-03-01T00:00:00Z", "html_url": "https://github.com/vnair-py/flask-invoice", "topics": []}
+      ]}
+  }
+}
