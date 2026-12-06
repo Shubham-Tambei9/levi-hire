@@ -174,6 +174,32 @@ def _has(term: str, text: str) -> bool:
     return re.search(rf"(?<![\w]){re.escape(term)}(?![\w])", text, re.IGNORECASE) is not None
 
 
+# Other ways profiles write the same skill, so "NodeJS" counts for "Node.js" and "k8s" for "Kubernetes".
+SKILL_ALIASES = {
+    "Node.js": ["NodeJS", "Node JS", "Node"], "React": ["React.js", "ReactJS"], "Next.js": ["NextJS"],
+    "Vue": ["Vue.js", "VueJS"], "Angular": ["AngularJS"], "JavaScript": ["JS", "ES6"],
+    "TypeScript": ["TS"], "Go": ["Golang"], "Golang": ["Go"], "PostgreSQL": ["Postgres"],
+    "MongoDB": ["Mongo"], "Kubernetes": ["K8s", "EKS", "GKE", "AKS"], "AWS": ["Amazon Web Services"],
+    "GCP": ["Google Cloud"], "Azure": ["Microsoft Azure"], "Machine Learning": ["ML"],
+    "Deep Learning": ["DL"], "NLP": ["Natural Language Processing"], "LLM": ["LLMs", "GenAI", "Generative AI"],
+    "CI/CD": ["CICD", "Continuous Integration"], "C#": ["CSharp", ".NET"], ".NET": ["dotnet", "ASP.NET"],
+    "C++": ["CPP"], "Spring Boot": ["SpringBoot"], "Spring": ["Spring Boot"], "Ruby on Rails": ["Rails"],
+    "scikit-learn": ["sklearn"], "Power BI": ["PowerBI"], "Figma": ["FigJam"],
+    "User Research": ["UX Research", "Usability Testing"], "Test Automation": ["Automation Testing"],
+    "React Native": ["RN"], "Jetpack Compose": ["Compose"], "Embedded C": ["Embedded"],
+}
+
+
+def _skill_in(skill: str, text: str) -> bool:
+    """Whole-word skill match that also accepts common aliases. Short or all-caps names
+    ("Go", "R", "ML", "SAP") match case-sensitively so ordinary words don't count."""
+    for name in [skill, *SKILL_ALIASES.get(skill, [])]:
+        flags = 0 if len(name) <= 2 or name.isupper() else re.IGNORECASE
+        if re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", text, flags):
+            return True
+    return False
+
+
 # ---------------------------------------------------------------- data sources
 
 class DemoSourcer:
@@ -211,17 +237,27 @@ def _intake(user: str) -> RoleSpec:
     brief = user.split("brief:", 1)[-1]
     low = brief.lower()
     title, variants, default_skills = _match_role(brief)
-    # Short or all-caps names ("R", "Go", "REST", "SAP") must match case-sensitively, or "go"
-    # and "rest" in ordinary sentences would count as skills.
-    skills = [s for s in KNOWN_SKILLS
-              if (re.search(rf"(?<![\w]){re.escape(s)}(?![\w])", brief) if len(s) <= 2 or s.isupper()
-                  else _has(s, brief))] or default_skills
+    # Skills in a sentence that says "a plus", "nice to have", "preferred"... are nice-to-haves;
+    # the rest are must-haves. Within each group, keep the order the brief names them in.
+    sentences = re.split(r"(?<=[.;!?\n])\s+", brief)
+    nice_markers = re.compile(r"\b(plus|nice[- ]to[- ]have|good[- ]to[- ]have|preferred|bonus|ideally|optional)\b",
+                              re.IGNORECASE)
+    must, nice = [], []
+    for sentence in sentences:
+        found = sorted((m.start(), sk) for sk in KNOWN_SKILLS
+                       for m in [re.search(rf"(?<![\w]){re.escape(sk)}(?![\w])", sentence,
+                                           0 if len(sk) <= 2 or sk.isupper() else re.IGNORECASE)] if m)
+        bucket = nice if nice_markers.search(sentence) else must
+        bucket += [sk for _, sk in found if sk not in must and sk not in nice]
+    if not must:
+        must, nice = (nice[:2], nice[2:]) if nice else (default_skills, [])
+    skills = must + nice
     cities = next((v for k, v in KNOWN_CITIES.items() if k in low), [])
     years = re.search(r"(\d+)\s*\+?\s*(?:-\s*(\d+)\s*)?(?:yrs|years|yoe)", low)
     company = re.search(r"\b(?:at|for)\s+([A-Z][\w&]*(?:\s+[A-Z][\w&]*)?)", brief)
     return RoleSpec(
         title=title, title_variants=variants, company_name=company.group(1) if company else None,
-        must_have_skills=skills[:2], nice_to_have_skills=skills[2:5], country="India", cities=cities,
+        must_have_skills=must[:3], nice_to_have_skills=(must[3:] + nice)[:4], country="India", cities=cities,
         min_years_experience=int(years.group(1)) if years else None,
         max_years_experience=int(years.group(2)) if years and years.group(2) else None,
         remote_ok="remote" in low,
@@ -245,10 +281,10 @@ def _screen(user: str) -> ScreeningOutput:
         verdict, ids, why = "not_evidenced", [], "Not shown in the evidence."
         if kind in ("must_have", "nice_to_have"):
             skill = desc.split(" with ", 1)[-1]
-            ids = [i for i, _, t in evidence if _has(skill, t)]
+            ids = [i for i, _, t in evidence if _skill_in(skill, t)]
             if ids:
                 verdict, why = "met", f"{skill} appears in {', '.join(ids)}."
-                gh = [(i, t) for i, s, t in evidence if s == "github" and _has(skill, t)]
+                gh = [(i, t) for i, s, t in evidence if s == "github" and _skill_in(skill, t)]
                 if gh and len(strengths) < 3:
                     repo = re.search(rf"Repo (\S+) \[[^\]]*\][^\n]*{re.escape(skill)}", gh[0][1], re.IGNORECASE) \
                         or re.search(r"Repo (\S+)", gh[0][1])
@@ -297,9 +333,9 @@ def _factcheck(user: str) -> FactCheckOutput:
         if "engineering team" in text:
             ok = _has("team", cited) and _has("managed", cited)
         elif skill:
-            ok = _has(skill.group(1), cited)
+            ok = _skill_in(skill.group(1), cited)
         elif text.startswith("Profile shows hands-on"):
-            ok = all(_has(s.strip(), cited) for s in text.removeprefix("Profile shows hands-on").split(","))
+            ok = all(_skill_in(s.strip(), cited) for s in text.removeprefix("Profile shows hands-on").split(","))
         else:
             ok = bool(cited.strip())
         results.append(CheckItem(claim_id=cid, verdict="supported" if ok else "unsupported",
