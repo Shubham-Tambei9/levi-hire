@@ -1,0 +1,21 @@
+We built Levi Hire at Homingo Hackathon 2026: an agent-run recruiting firm for startups and small businesses.
+
+Small companies can't afford a recruiter, so founders end up screening hundreds of résumés by gut feel. Levi Hire does the recruiter's whole job with six AI agents:
+
+1️⃣ Intake: turns a plain-English brief into a structured role spec
+2️⃣ Sourcing: finds real candidates with Crustdata
+3️⃣ Research: gathers evidence from GitHub, and uses Olostep to scrape each candidate's portfolio and personal website into evidence the screener can cite
+4️⃣ Screening: judges every requirement as met / partial / not evidenced, with citations. The 0–100 score is computed in code, not by the model
+5️⃣ Fact-check: a second pass removes any claim its source doesn't support
+6️⃣ Outreach: drafts personalised emails that a human must approve before n8n sends them
+
+We also built evals, including a bias test: the same evidence under 6 different names and genders gives a 0.0-point score difference.
+
+Olostep made the research step simple: give it a URL, get clean markdown back, ready to cite.
+
+Built by Team Levi: Shubham Tambe & Siddharth Vaskar
+🎥 Demo: https://drive.google.com/file/d/1ke90i326l5Yhry4qkM2wsEFeVmy-vVfq/view?usp=drive_link
+💻 Code: https://github.com/Shubham-Tambei9/levi-hire
+📊 Pitch deck: https://drive.google.com/file/d/1hkXmn1RaA_sFqNMmS4bb0VF45jkEfHr4/view?usp=drive_link
+
+#AI #Agents #Hackathon #Recruiting #Olostep #HomingoHackathon
