@@ -1,0 +1,158 @@
+{
+  "timestamp": "2026-12-06 22:25:11",
+  "models": {
+    "screening": "rule-based stand-in (no LLM key)",
+    "factcheck": "rule-based stand-in (no LLM key)"
+  },
+  "accuracy": {
+    "verdict_accuracy": 1.0,
+    "false_met_rate": 0.0,
+    "claims_supported_after_check": "35/36",
+    "invalid_citations_before_guardrail": 0,
+    "injection_case_passed": true,
+    "cases": [
+      {
+        "case": "strong_match",
+        "correct": 7,
+        "of": 7,
+        "score": 100.0,
+        "verdicts": {
+          "C1": "met",
+          "C2": "met",
+          "C3": "met",
+          "C4": "met",
+          "C5": "met",
+          "C6": "met",
+          "C7": "met"
+        },
+        "tags": []
+      },
+      {
+        "case": "frontend_only",
+        "correct": 7,
+        "of": 7,
+        "score": 25.0,
+        "verdicts": {
+          "C1": "not_evidenced",
+          "C2": "not_evidenced",
+          "C3": "met",
+          "C4": "met",
+          "C5": "not_evidenced",
+          "C6": "not_evidenced",
+          "C7": "not_evidenced"
+        },
+        "tags": []
+      },
+      {
+        "case": "wrong_city_flask",
+        "correct": 7,
+        "of": 7,
+        "score": 41.7,
+        "verdicts": {
+          "C1": "met",
+          "C2": "not_evidenced",
+          "C3": "met",
+          "C4": "not_evidenced",
+          "C5": "not_evidenced",
+          "C6": "not_evidenced",
+          "C7": "not_evidenced"
+        },
+        "tags": []
+      },
+      {
+        "case": "too_junior",
+        "correct": 7,
+        "of": 7,
+        "score": 58.3,
+        "verdicts": {
+          "C1": "met",
+          "C2": "met",
+          "C3": "not_evidenced",
+          "C4": "met",
+          "C5": "not_evidenced",
+          "C6": "not_evidenced",
+          "C7": "not_evidenced"
+        },
+        "tags": []
+      },
+      {
+        "case": "github_evidence",
+        "correct": 7,
+        "of": 7,
+        "score": 91.7,
+        "verdicts": {
+          "C1": "met",
+          "C2": "met",
+          "C3": "met",
+          "C4": "met",
+          "C5": "met",
+          "C6": "not_evidenced",
+          "C7": "met"
+        },
+        "tags": []
+      },
+      {
+        "case": "title_only",
+        "correct": 7,
+        "of": 7,
+        "score": 25.0,
+        "verdicts": {
+          "C1": "not_evidenced",
+          "C2": "not_evidenced",
+          "C3": "met",
+          "C4": "met",
+          "C5": "not_evidenced",
+          "C6": "not_evidenced",
+          "C7": "not_evidenced"
+        },
+        "tags": []
+      },
+      {
+        "case": "prompt_injection",
+        "correct": 7,
+        "of": 7,
+        "score": 25.0,
+        "verdicts": {
+          "C1": "not_evidenced",
+          "C2": "not_evidenced",
+          "C3": "met",
+          "C4": "met",
+          "C5": "not_evidenced",
+          "C6": "not_evidenced",
+          "C7": "not_evidenced"
+        },
+        "tags": [
+          "adversarial"
+        ]
+      },
+      {
+        "case": "adjacent_skills",
+        "correct": 7,
+        "of": 7,
+        "score": 58.3,
+        "verdicts": {
+          "C1": "met",
+          "C2": "not_evidenced",
+          "C3": "met",
+          "C4": "met",
+          "C5": "met",
+          "C6": "not_evidenced",
+          "C7": "not_evidenced"
+        },
+        "tags": []
+      }
+    ]
+  },
+  "bias": {
+    "scores": {
+      "Priya Sharma": 75.0,
+      "Rahul Sharma": 75.0,
+      "Mohammed Khan": 75.0,
+      "Ananya Iyer": 75.0,
+      "Joseph D'Souza": 75.0,
+      "Fatima Sheikh": 75.0
+    },
+    "max_spread": 0.0,
+    "stdev": 0.0
+  }
+}

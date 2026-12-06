@@ -132,13 +132,21 @@ def main() -> int:
     calls = (2 * len(cases) if args.suite in ("accuracy", "all") else 0) + \
             (2 * len(IDENTITIES) if args.suite in ("bias", "all") else 0)
     s = get_settings()
-    print(f"Models: screening={s.model_screening}, factcheck={s.model_factcheck}")
+    # Record what actually ran: with no LLM key the agents are rule-based stand-ins, and the
+    # results must say so rather than show the Claude model names from the config.
+    if s.llm_provider == "anthropic":
+        models = {"screening": s.model_screening, "factcheck": s.model_factcheck}
+    elif s.llm_provider:
+        models = {"screening": f"{s.llm_provider}:{s.llm_model}", "factcheck": f"{s.llm_provider}:{s.llm_model}"}
+    else:
+        models = {"screening": "rule-based stand-in (no LLM key)", "factcheck": "rule-based stand-in (no LLM key)"}
+    print(f"Models: screening={models['screening']}, factcheck={models['factcheck']}")
     print(f"About {calls} model calls (one screening + one fact-check per case).")
     if args.estimate:
         return 0
 
     res: dict = {"timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
-                 "models": {"screening": s.model_screening, "factcheck": s.model_factcheck}}
+                 "models": models}
     if args.suite in ("accuracy", "all"):
         print("Accuracy suite:")
         res["accuracy"] = run_accuracy(spec, cases)
@@ -149,7 +157,8 @@ def main() -> int:
     RESULTS.mkdir(exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (RESULTS / f"eval-{stamp}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
-    md = to_markdown(res)
+    md = (f"Agents: screening = {models['screening']}, fact-check = {models['factcheck']} "
+          f"({res['timestamp']})\n\n" + to_markdown(res))
     (RESULTS / "latest.md").write_text(md + "\n", encoding="utf-8")
     print("\n" + md)
     return 0

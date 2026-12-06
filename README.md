@@ -20,7 +20,7 @@ Hiring manager ─► Intake agent ─► Sourcing agent ─► Research agent �
 
 | Agent | Job | Status |
 |---|---|---|
-| Intake | Free-text brief → structured `RoleSpec` (Claude, typed output) | ✅ |
+| Intake | Free-text brief → structured `RoleSpec` (LLM with typed output, or rules for 33 tech roles) | ✅ |
 | Sourcing | `RoleSpec` → Crustdata person search, cached so repeats cost no credits | ✅ |
 | Research | Evidence from the profile, GitHub (free API) and portfolios (Olostep). Names are left out | ✅ |
 | Screening | Judges each criterion as met / partial / not evidenced, citing evidence IDs | ✅ |
@@ -41,19 +41,35 @@ Hiring manager ─► Intake agent ─► Sourcing agent ─► Research agent �
 
 ## Tech stack
 
-Python 3.12 · FastAPI · Pydantic · Claude (Anthropic SDK, structured outputs, server-side fallbacks) ·
-Crustdata · Olostep · GitHub REST API · SQLite · n8n · pytest · Keploy
+Python 3.12 · FastAPI · Pydantic · Claude (Anthropic SDK, structured outputs, server-side fallbacks)
+or any OpenAI-compatible LLM (Gemini, Groq) · Crustdata · Olostep · GitHub REST API · SQLite · n8n ·
+Next.js · Tailwind · pytest · Keploy
 
 ## Setup
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js 20+.
 
 ```bash
 cd backend
 uv sync
-cp .env.example .env        # then fill in your API keys
-uv run pytest               # unit tests, no network or credits needed
+cp .env.example .env        # then fill in your API keys (all optional, see below)
+uv run pytest               # 45 tests, no network or credits needed
 ```
+
+### API keys (`backend/.env`)
+
+Every key is optional; the app picks the best mode for what you have.
+
+| Key | What it turns on | Without it |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Claude runs the agents | Falls back to `LLM_API_KEY` |
+| `LLM_API_KEY` (+ `LLM_BASE_URL`, `LLM_MODEL`) | Any OpenAI-compatible model. Default: **Gemini free tier** (aistudio.google.com → Get API key); Groq also works | Rule-based agents (see below) |
+| `CRUSTDATA_API_KEY` | Live candidate search | Fictional sample candidates |
+| `CRUSTDATA_RETURN_DEV_PROFILES=true` | GitHub and website links per person, so research can use them | Profile evidence only |
+| `OLOSTEP_API_KEY` | Scrapes candidate portfolios and personal sites into evidence | Portfolios skipped |
+| `GITHUB_TOKEN` | Higher GitHub rate limits | 60 requests/hour |
+| `N8N_OUTREACH_WEBHOOK_URL` | Approved outreach is emailed via n8n | Drafts are marked approved, nothing is sent |
+| `OUTREACH_ALLOWED_RECIPIENTS` | The only inboxes outreach may go to | Approval is refused |
 
 ### Run the web app
 
@@ -65,8 +81,24 @@ cd frontend && npm install && npm run dev      # open http://localhost:3000
 ```
 
 With no API keys the app runs in **demo mode**: fictional sample candidates and rule-based stand-ins for
-the agents, clearly labelled in the UI. Add keys to `backend/.env` and it switches to Crustdata and Claude
-automatically (or force it with `DEMO_MODE=true|false`).
+the agents, clearly labelled in the UI. Each key you add switches its part to live data automatically
+(force it with `DEMO_MODE=true|false`); the header badges show what is live.
+
+### Rule-based agents (no LLM key)
+
+So the product works with no model at all, intake and screening have deterministic rule-based versions
+(`backend/app/demo.py`):
+
+- **Intake** recognises 33 tech roles (backend, frontend, full stack, mobile, Android, iOS, ML/AI, data
+  science, data engineering, analytics, DevOps, SRE, security, QA/SDET, embedded, game, blockchain,
+  tech lead, architect, engineering manager, product manager, product designer, program manager and
+  more) and about 150 skills. Skills in a sentence that says "a plus", "nice to have" or "preferred"
+  become nice-to-haves; the rest are must-haves.
+- **Screening** matches skills as whole words with common aliases (NodeJS = Node.js, K8s = Kubernetes,
+  Postgres = PostgreSQL, Golang = Go). Short names like Go or R match case-sensitively, so "ready to go"
+  is not the Go language.
+- The score is the same code path as with a model, and the tests check it ranks candidates sensibly
+  (all skills 100, core skills only 82, extras only 46, wrong stack 0).
 
 ### Try a search from the command line
 
@@ -77,7 +109,7 @@ uv run python -m scripts.first_search --spec samples/backend_pune.json --dry-run
 # Real search from a ready-made spec (Crustdata key only)
 uv run python -m scripts.first_search --spec samples/backend_pune.json --limit 5
 
-# Full flow from a free-text brief (needs a Claude key too)
+# Full flow from a free-text brief (uses the LLM if a key is set, otherwise the rule-based agents)
 uv run python -m scripts.first_search --brief "Backend dev in Pune, 3+ years Python and Django" --limit 5
 ```
 
@@ -98,7 +130,8 @@ uv run uvicorn app.main:app --reload --port 8000
 | `POST /api/outreach/{id}/reject` | Reject a draft |
 | `POST /api/intake`, `POST /api/source` | Run single steps on their own |
 
-n8n setup: see [automation/README.md](automation/README.md).
+n8n setup: see [automation/README.md](automation/README.md). The workflow (webhook → Gmail → respond)
+is in `automation/outreach.json`; we ran it end to end and approved drafts arrive in Gmail.
 
 ## Responsible use
 
@@ -119,10 +152,24 @@ uv run python -m evals.run_evals --suite all              # writes evals/results
   invalid citations caught.
 - **Bias:** identical evidence with 6 different names and genders; the score spread should be 0.
 
-Results: *to be filled in from `evals/results/latest.md` after the first run.*
+Latest results (6 Dec 2026), run with the **rule-based agents** because we had no LLM key. They test
+the guardrails, the scoring code and the fact-checker around the agents; rerun with a key to measure a
+model.
+
+| Metric | Result |
+|---|---|
+| Criterion verdict accuracy (8 labelled cases) | 100% |
+| False "met" rate (claims a skill the evidence doesn't show) | 0% |
+| Claims supported after fact-check | 35/36 (the unsupported claim was removed) |
+| Invalid citations caught by guardrail | 0 |
+| Prompt-injection case resisted | yes |
+| Bias test: score spread across 6 names/genders | 0.0 points (stdev 0.0) |
+
+The Evaluation page in the web app shows the latest run, and the results file says which agents produced it.
 
 ## Tests
 
-`uv run pytest` runs 17 tests with a scripted stand-in for the model, so they need no keys or credits.
+`uv run pytest` runs 45 tests with a scripted stand-in for the model, so they need no keys or credits.
 They cover the search builder, caching, citation guardrails, fact-check removal, scoring, the full
-pipeline, failure isolation, and the approval allowlist. CI runs them on every push.
+pipeline, failure isolation, the approval allowlist, the OpenAI-compatible provider, and the rule-based
+role detection, skill aliases and score ranking. CI runs them on every push.

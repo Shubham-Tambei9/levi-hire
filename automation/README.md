@@ -28,7 +28,11 @@ POSTs it to an n8n webhook, and n8n sends the email, logs it, and notifies the h
 3. Open **Log to sheet**: connect Google Sheets and paste the URL of a sheet that has a tab
    `Outreach log` with columns `outreach_id, candidate_name, subject, approved_by, sent_at`.
    (Or delete this node and connect Gmail straight to **Respond: sent**.)
-4. **Activate** the workflow and copy the webhook node's **Production URL** into `backend/.env`.
+4. **Activate** (or **Publish**) the workflow and copy the webhook node's **Production URL** into
+   `backend/.env`. Copy it from the node rather than typing it: after an import n8n may give the
+   webhook a generated ID as its path instead of `levi-outreach`.
+5. Test it: `curl -X POST <production-url> -H "Content-Type: application/json" -d '{"to_email":"<allowed inbox>","subject":"test","body":"test"}'`
+   should return `{"status":"sent"}` and the email should arrive.
 
 ## Build the workflow by hand (n8n Cloud, about 10 minutes)
 
