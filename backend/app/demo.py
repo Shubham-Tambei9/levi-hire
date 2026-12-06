@@ -30,17 +30,133 @@ from app.models import (
 
 DEMO_FILE = Path(__file__).resolve().parent.parent / "samples" / "demo_candidates.json"
 
-KNOWN_SKILLS = ["Python", "Django", "FastAPI", "Flask", "PostgreSQL", "MySQL", "AWS", "GCP", "Docker",
-                "Kubernetes", "React", "TypeScript", "Node.js", "Java", "Spring", "Go", "Redis",
-                "Kafka", "Machine Learning", "SQL"]
+KNOWN_SKILLS = [
+    # languages
+    "Python", "Java", "JavaScript", "TypeScript", "Go", "Golang", "Rust", "C++", "C#", "Kotlin", "Swift",
+    "Scala", "Ruby", "PHP", "Dart", "R", "Solidity", "Bash",
+    # backend and frameworks
+    "Django", "FastAPI", "Flask", "Spring", "Spring Boot", "Node.js", "Express", "NestJS", ".NET",
+    "Ruby on Rails", "Laravel", "GraphQL", "REST", "gRPC", "Microservices",
+    # frontend and mobile
+    "React", "Next.js", "Angular", "Vue", "Redux", "HTML", "CSS", "Tailwind", "React Native", "Flutter",
+    "Android", "iOS", "SwiftUI", "Jetpack Compose",
+    # data, ML and AI
+    "SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Cassandra", "DynamoDB", "Snowflake",
+    "BigQuery", "Spark", "Airflow", "dbt", "Kafka", "Hadoop", "ETL", "Pandas", "NumPy", "Power BI",
+    "Tableau", "Excel", "Machine Learning", "Deep Learning", "PyTorch", "TensorFlow", "scikit-learn", "NLP",
+    "Computer Vision", "LLM", "RAG", "LangChain", "MLOps", "Statistics",
+    # cloud, infra and security
+    "AWS", "GCP", "Azure", "Docker", "Kubernetes", "Terraform", "Ansible", "Jenkins", "CI/CD",
+    "GitHub Actions", "Linux", "Prometheus", "Grafana", "Networking", "Penetration Testing", "SIEM",
+    "IAM", "OWASP", "Cloud Security",
+    # QA
+    "Selenium", "Cypress", "Playwright", "Appium", "JUnit", "pytest", "Test Automation", "Manual Testing",
+    "Performance Testing", "JMeter",
+    # embedded and other engineering
+    "Embedded C", "RTOS", "Firmware", "IoT", "FPGA", "Verilog", "Unity", "Unreal Engine", "Blockchain",
+    "Web3", "Salesforce", "SAP",
+    # product, design and delivery
+    "Figma", "Sketch", "Adobe XD", "User Research", "Prototyping", "Wireframing", "Design Systems",
+    "Product Strategy", "Roadmapping", "Agile", "Scrum", "Jira", "A/B Testing", "Analytics",
+    "Stakeholder Management", "Technical Writing", "SEO", "Growth Marketing",
+]
 KNOWN_CITIES = {"pune": ["Pune"], "bengaluru": ["Bengaluru", "Bangalore"], "bangalore": ["Bengaluru", "Bangalore"],
                 "mumbai": ["Mumbai"], "delhi": ["Delhi", "New Delhi"], "hyderabad": ["Hyderabad"],
-                "chennai": ["Chennai"], "gurugram": ["Gurugram", "Gurgaon"], "noida": ["Noida"]}
-TITLES = {"backend": ("Backend Engineer", ["Software Engineer", "Backend Developer", "Python Developer"]),
-          "frontend": ("Frontend Engineer", ["Frontend Developer", "UI Engineer", "React Developer"]),
-          "data": ("Data Engineer", ["Data Analyst", "Analytics Engineer"]),
-          "devops": ("DevOps Engineer", ["Site Reliability Engineer", "Cloud Engineer"]),
-          "full": ("Full Stack Engineer", ["Software Engineer", "Full Stack Developer"])}
+                "chennai": ["Chennai"], "gurugram": ["Gurugram", "Gurgaon"], "gurgaon": ["Gurugram", "Gurgaon"],
+                "noida": ["Noida"], "kolkata": ["Kolkata"], "ahmedabad": ["Ahmedabad"], "jaipur": ["Jaipur"],
+                "kochi": ["Kochi"], "chandigarh": ["Chandigarh"], "indore": ["Indore"],
+                "coimbatore": ["Coimbatore"], "thiruvananthapuram": ["Thiruvananthapuram"]}
+
+# Roles tech companies hire for. Checked in order, most specific first, so "data scientist"
+# wins over "data" and "engineering manager" wins over "engineer". Each entry:
+# (phrases in the brief, title, title variants for sourcing, default skills if the brief names none)
+ROLES = [
+    (["engineering manager", "head of engineering", "vp engineering", "director of engineering"],
+     "Engineering Manager", ["Head of Engineering", "Software Engineering Manager", "Tech Lead"],
+     ["People Management", "System Design"]),
+    (["cto", "chief technology"], "CTO", ["VP Engineering", "Head of Engineering", "Co-founder"],
+     ["System Design", "Leadership"]),
+    (["tech lead", "technical lead", "lead engineer", "staff engineer", "principal engineer"],
+     "Tech Lead", ["Lead Software Engineer", "Staff Engineer", "Principal Engineer"], ["System Design"]),
+    (["architect"], "Solutions Architect", ["Software Architect", "Cloud Architect", "Technical Architect"],
+     ["System Design", "AWS"]),
+    (["ml engineer", "machine learning engineer", "ai engineer", "llm", "genai", "gen ai", "mlops",
+      "deep learning", "computer vision", "nlp engineer"],
+     "Machine Learning Engineer", ["AI Engineer", "ML Engineer", "Applied Scientist", "MLOps Engineer"],
+     ["Python", "Machine Learning", "PyTorch"]),
+    (["data scientist", "data science"], "Data Scientist",
+     ["Senior Data Scientist", "Applied Scientist", "Machine Learning Scientist"],
+     ["Python", "Machine Learning", "Statistics"]),
+    (["data analyst", "business intelligence", "bi analyst", "bi developer", "analytics"], "Data Analyst",
+     ["Business Analyst", "BI Analyst", "Analytics Engineer"], ["SQL", "Excel", "Power BI"]),
+    (["data engineer", "data platform", "etl", "data pipeline"], "Data Engineer",
+     ["Big Data Engineer", "Analytics Engineer", "Data Platform Engineer"], ["Python", "SQL", "Spark"]),
+    (["android"], "Android Developer", ["Android Engineer", "Mobile Developer", "Kotlin Developer"],
+     ["Android", "Kotlin"]),
+    (["ios"], "iOS Developer", ["iOS Engineer", "Mobile Developer", "Swift Developer"], ["iOS", "Swift"]),
+    (["mobile", "flutter", "react native", "app developer"], "Mobile Developer",
+     ["Flutter Developer", "React Native Developer", "Mobile Engineer"], ["Flutter", "React Native"]),
+    (["sdet", "qa", "quality assurance", "test engineer", "tester", "automation engineer"],
+     "QA Engineer", ["SDET", "Test Automation Engineer", "Quality Assurance Engineer"],
+     ["Test Automation", "Selenium"]),
+    (["security", "infosec", "pentest", "penetration", "soc analyst", "appsec"], "Security Engineer",
+     ["Application Security Engineer", "Cloud Security Engineer", "Cybersecurity Analyst"],
+     ["Cloud Security", "Penetration Testing"]),
+    (["sre", "site reliability"], "Site Reliability Engineer", ["SRE", "DevOps Engineer", "Platform Engineer"],
+     ["Kubernetes", "Linux", "Prometheus"]),
+    (["devops", "platform engineer", "infrastructure", "cloud engineer"], "DevOps Engineer",
+     ["Site Reliability Engineer", "Cloud Engineer", "Platform Engineer"], ["AWS", "Docker", "Kubernetes"]),
+    (["embedded", "firmware", "iot", "rtos"], "Embedded Software Engineer",
+     ["Firmware Engineer", "Embedded Systems Engineer", "IoT Engineer"], ["Embedded C", "RTOS"]),
+    (["game"], "Game Developer", ["Unity Developer", "Game Programmer", "Gameplay Engineer"], ["Unity", "C#"]),
+    (["blockchain", "web3", "smart contract", "solidity"], "Blockchain Developer",
+     ["Smart Contract Engineer", "Web3 Developer", "Solidity Developer"], ["Solidity", "Blockchain"]),
+    (["full stack", "full-stack", "fullstack"], "Full Stack Engineer",
+     ["Full Stack Developer", "Software Engineer", "MERN Stack Developer"], ["React", "Node.js"]),
+    (["frontend", "front-end", "front end", "ui engineer", "ui developer", "react developer"],
+     "Frontend Engineer", ["Frontend Developer", "UI Engineer", "React Developer"], ["React", "TypeScript"]),
+    (["backend", "back-end", "back end", "api developer", "server-side"], "Backend Engineer",
+     ["Backend Developer", "Software Engineer", "Python Developer", "Java Developer"], ["Python", "SQL"]),
+    (["product designer", "ux", "ui/ux", "ui ux", "interaction designer", "visual designer", "designer"],
+     "Product Designer", ["UI/UX Designer", "UX Designer", "Visual Designer"], ["Figma", "User Research"]),
+    (["product manager", "product owner", "pm", "product lead", "head of product"], "Product Manager",
+     ["Senior Product Manager", "Product Owner", "Associate Product Manager"],
+     ["Product Strategy", "Roadmapping"]),
+    (["program manager", "project manager", "scrum master", "delivery manager"], "Technical Program Manager",
+     ["Project Manager", "Scrum Master", "Delivery Manager"], ["Agile", "Jira"]),
+    (["business analyst"], "Business Analyst", ["Product Analyst", "Systems Analyst"],
+     ["SQL", "Stakeholder Management"]),
+    (["technical writer", "documentation"], "Technical Writer", ["Documentation Engineer", "Content Developer"],
+     ["Technical Writing"]),
+    (["solutions engineer", "sales engineer", "pre-sales", "presales", "customer success engineer"],
+     "Solutions Engineer", ["Sales Engineer", "Pre-Sales Consultant", "Customer Engineer"], ["REST", "SQL"]),
+    (["support engineer", "technical support", "l2 support", "l3 support"], "Technical Support Engineer",
+     ["Support Engineer", "Application Support Engineer"], ["Linux", "SQL"]),
+    (["database administrator", "dba"], "Database Administrator", ["DBA", "Database Engineer"],
+     ["PostgreSQL", "MySQL"]),
+    (["network engineer", "network admin"], "Network Engineer", ["Network Administrator", "NOC Engineer"],
+     ["Networking", "Linux"]),
+    (["salesforce"], "Salesforce Developer", ["Salesforce Engineer", "CRM Developer"], ["Salesforce"]),
+    (["sap"], "SAP Consultant", ["SAP Developer", "SAP ABAP Developer"], ["SAP"]),
+    (["growth", "seo", "marketing"], "Growth Marketer", ["Growth Manager", "Digital Marketing Manager"],
+     ["Growth Marketing", "SEO"]),
+]
+DEFAULT_ROLE = ("Software Engineer", ["Software Developer", "Software Development Engineer", "SDE"], ["Python"])
+
+
+def _match_role(brief: str) -> tuple[str, list[str], list[str]]:
+    """The role named earliest in the brief wins: briefs state the role first and mention
+    other things ("unit testing", "LLM APIs") later. Ties go to the longer, more specific phrase."""
+    low = brief.lower()
+    best = None
+    for order, (phrases, title, variants, defaults) in enumerate(ROLES):
+        for phrase in phrases:
+            m = re.search(rf"(?<![a-z0-9]){re.escape(phrase)}s?(?![a-z0-9])", low)
+            if m:
+                key = (m.start(), -len(phrase), order)
+                if best is None or key < best[0]:
+                    best = (key, (title, variants, defaults))
+    return best[1] if best else DEFAULT_ROLE
 
 
 @lru_cache
@@ -94,8 +210,12 @@ def demo_structured(output_type, *, model, system, user, effort="medium", max_to
 def _intake(user: str) -> RoleSpec:
     brief = user.split("brief:", 1)[-1]
     low = brief.lower()
-    title, variants = next((v for k, v in TITLES.items() if k in low), ("Software Engineer", ["Software Developer"]))
-    skills = [s for s in KNOWN_SKILLS if _has(s, brief)] or ["Python"]
+    title, variants, default_skills = _match_role(brief)
+    # Short or all-caps names ("R", "Go", "REST", "SAP") must match case-sensitively, or "go"
+    # and "rest" in ordinary sentences would count as skills.
+    skills = [s for s in KNOWN_SKILLS
+              if (re.search(rf"(?<![\w]){re.escape(s)}(?![\w])", brief) if len(s) <= 2 or s.isupper()
+                  else _has(s, brief))] or default_skills
     cities = next((v for k, v in KNOWN_CITIES.items() if k in low), [])
     years = re.search(r"(\d+)\s*\+?\s*(?:-\s*(\d+)\s*)?(?:yrs|years|yoe)", low)
     company = re.search(r"\b(?:at|for)\s+([A-Z][\w&]*(?:\s+[A-Z][\w&]*)?)", brief)
