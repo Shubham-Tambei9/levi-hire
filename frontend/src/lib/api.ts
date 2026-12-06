@@ -202,6 +202,7 @@ export const api = {
     request<{ run_id: string }>("/api/runs", { method: "POST", body: JSON.stringify(body) }),
   listRuns: () => request<RunSummary[]>("/api/runs"),
   getRun: (id: string) => request<RunDetail>(`/api/runs/${id}`),
+  deleteRun: (id: string) => request<{ deleted: string }>(`/api/runs/${id}`, { method: "DELETE" }),
   editOutreach: (id: string, subject: string, body: string) =>
     request<OutreachRecord>(`/api/outreach/${id}`, { method: "PATCH", body: JSON.stringify({ subject, body }) }),
   approveOutreach: (id: string, to_email: string, approved_by: string) =>

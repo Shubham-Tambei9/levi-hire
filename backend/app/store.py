@@ -81,6 +81,13 @@ class Store:
             ).fetchall()
         return [dict(r) for r in rows]
 
+    def delete_run(self, run_id: str) -> bool:
+        """Delete a run and everything that belongs to it (events, results, outreach, share links)."""
+        with self._connect() as conn:
+            for table in ("run_events", "results", "outreach", "shares"):
+                conn.execute(f"DELETE FROM {table} WHERE run_id = ?", (run_id,))
+            return conn.execute("DELETE FROM runs WHERE id = ?", (run_id,)).rowcount > 0
+
     # ---------------------------------------------------------------- events
     def add_event(self, run_id: str, type_: str, data: dict | None = None) -> None:
         with self._lock, self._connect() as conn:

@@ -161,6 +161,18 @@ def list_runs() -> list[dict]:
     return get_store().list_runs()
 
 
+@app.delete("/api/runs/{run_id}")
+def delete_run(run_id: str) -> dict:
+    store = get_store()
+    run = store.get_run(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="Search not found")
+    if run.get("status") in ("started", "running"):
+        raise HTTPException(status_code=409, detail="This search is still running; delete it when it finishes")
+    store.delete_run(run_id)
+    return {"deleted": run_id}
+
+
 def _criteria(run: dict) -> list[Criterion]:
     return build_criteria(RoleSpec.model_validate(run["spec"])) if run.get("spec") else []
 

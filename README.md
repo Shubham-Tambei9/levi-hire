@@ -53,7 +53,7 @@ Requires Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js 20+.
 cd backend
 uv sync
 cp .env.example .env        # then fill in your API keys (all optional, see below)
-uv run pytest               # 46 tests, no network or credits needed
+uv run pytest               # 47 tests, no network or credits needed
 ```
 
 ### API keys (`backend/.env`)
@@ -125,6 +125,7 @@ uv run uvicorn app.main:app --reload --port 8000
 | `POST /api/runs` `{"brief": "...", "limit": 10}` | Start a full pipeline run (or pass `spec` instead of `brief`) |
 | `GET /api/runs/{id}/events` | Live progress as server-sent events |
 | `GET /api/runs/{id}` | Ranked shortlist with evidence, verdicts and outreach drafts |
+| `DELETE /api/runs/{id}` | Delete a finished search and its results, drafts and share link |
 | `PATCH /api/outreach/{id}` | Edit a draft before approving |
 | `POST /api/outreach/{id}/approve` `{"to_email", "approved_by"}` | Approve and hand to n8n |
 | `POST /api/outreach/{id}/reject` | Reject a draft |
@@ -169,7 +170,7 @@ The Evaluation page in the web app shows the latest run, and the results file sa
 
 ## Tests
 
-`uv run pytest` runs 46 tests with a scripted stand-in for the model, so they need no keys or credits.
+`uv run pytest` runs 47 tests with a scripted stand-in for the model, so they need no keys or credits.
 They cover the search builder, caching, citation guardrails, fact-check removal, scoring, the full
 pipeline, failure isolation, the approval allowlist, the OpenAI-compatible provider, and the rule-based
 role detection, skill aliases and score ranking. CI runs them on every push.
