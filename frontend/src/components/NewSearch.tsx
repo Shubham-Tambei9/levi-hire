@@ -56,6 +56,9 @@ export function NewSearch() {
     try {
       const { run_id } = await api.startRun({ brief: brief.trim(), limit, outreach_top_n: 3 });
       router.push(`/runs/${run_id}`);
+      // Reset once navigation has had time to start, so the button is usable again if this
+      // page is shown again (back button, cached route) instead of staying on "Starting".
+      setTimeout(() => setBusy(false), 1500);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setBusy(false);

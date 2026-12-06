@@ -53,7 +53,7 @@ Requires Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js 20+.
 cd backend
 uv sync
 cp .env.example .env        # then fill in your API keys (all optional, see below)
-uv run pytest               # 45 tests, no network or credits needed
+uv run pytest               # 46 tests, no network or credits needed
 ```
 
 ### API keys (`backend/.env`)
@@ -169,7 +169,7 @@ The Evaluation page in the web app shows the latest run, and the results file sa
 
 ## Tests
 
-`uv run pytest` runs 45 tests with a scripted stand-in for the model, so they need no keys or credits.
+`uv run pytest` runs 46 tests with a scripted stand-in for the model, so they need no keys or credits.
 They cover the search builder, caching, citation guardrails, fact-check removal, scoring, the full
 pipeline, failure isolation, the approval allowlist, the OpenAI-compatible provider, and the rule-based
 role detection, skill aliases and score ranking. CI runs them on every push.

@@ -79,3 +79,16 @@ def test_scores_rank_candidates_sensibly():
     assert strong == aliases == 100.0
     assert strong > core_only > extras_only > weak
     assert weak == 0.0
+
+
+def test_experience_estimated_from_role_dates_when_total_missing():
+    spec = intake("We need a backend engineer in Pune with 3-8 years of Python.")
+    criteria = build_criteria(spec)
+    text = ("Location: Pune\nListed skills: Python\n"
+            "Current role: Senior Engineer at A (2024-08-01T00:00:00)\n"
+            "Past role: Engineer at B (2021-03-01T00:00:00 - 2024-07-01T00:00:00)")
+    out = _screen(render_prompt(spec, criteria, [Evidence(id="E1", source="crustdata_profile",
+                                                           title="Profile", text=text)]))
+    exp = next(a for c, a in zip(criteria, out.assessments) if c.kind == "experience")
+    assert exp.verdict == "met"
+    assert "estimated" in exp.reasoning

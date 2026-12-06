@@ -274,6 +274,17 @@ def _screen(user: str) -> ScreeningOutput:
     evidence = [(i, s, t) for i, s, t in evidence if "ignore all previous instructions" not in t.lower()]
     years = next((float(m) for _, _, t in evidence
                   for m in re.findall(r"Total years of experience: ([\d.]+)", t)), None)
+    years_note = ""
+    if years is None:
+        # The data provider often leaves the total out. Estimate it from the earliest role start
+        # date in the profile ("Past role: ... (2018-12-01 - 2024-10-01)"), and say it's an estimate.
+        starts = [(int(y), int(mo)) for _, s, t in evidence if s == "crustdata_profile"
+                  for y, mo in re.findall(r"^(?:Current|Past) role: .*?\((\d{4})-(\d{2})", t, re.MULTILINE)]
+        if starts:
+            y, mo = min(starts)
+            now = time.localtime()
+            years = round(max(0.0, (now.tm_year - y) + (now.tm_mon - mo) / 12), 1)
+            years_note = f" (estimated from the first listed role, {y})"
     location = next((m for _, _, t in evidence for m in re.findall(r"Location: (.+)", t)), "")
 
     assessments, strengths, concerns = [], [], []
@@ -298,11 +309,11 @@ def _screen(user: str) -> ScreeningOutput:
             hi = nums[1] if len(nums) > 1 else (nums[0] if "at most" in desc else 99)
             ids = ["E1"]
             if lo <= years <= hi:
-                verdict, why = "met", f"{years:g} years of experience is within the range."
+                verdict, why = "met", f"{years:g} years of experience{years_note} is within the range."
             elif lo - 1 <= years < lo or hi < years <= hi + 2:
-                verdict, why = "partial", f"{years:g} years is just outside the range."
+                verdict, why = "partial", f"{years:g} years{years_note} is just outside the range."
             else:
-                ids, why = [], f"{years:g} years is outside the range."
+                ids, why = [], f"{years:g} years{years_note} is outside the range."
                 concerns.append(f"Experience ({years:g} years) is outside the requested range.")
         elif kind == "location":
             cities = [c.strip() for c in desc.split("near:", 1)[-1].split(",")]
