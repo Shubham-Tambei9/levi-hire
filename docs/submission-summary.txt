@@ -1,0 +1,15 @@
+Small companies in India can't afford recruitment agencies, so hiring falls on founders who have no time for it. They post a job, get hundreds of unvetted applications, and screen résumés by gut feel.
+
+Levi Hire is an agent-run recruiting firm (Agents track, A2: the full-stack AI firm). A hiring manager describes the role in plain English and a team of agents does the agency's whole job. A human only approves what needs judgment.
+
+How it works:
+1. Intake agent turns the brief into a structured role spec (title, must-have and nice-to-have skills, city, experience). It covers 33 tech roles.
+2. Sourcing agent searches real candidates with Crustdata's people API. Results are cached so repeats cost no credits.
+3. Research agent gathers evidence from the profile, public GitHub repos and portfolio sites, which it scrapes with Olostep. Names are left out of the evidence.
+4. Screening agent judges each criterion as met, partial or not evidenced, citing evidence IDs. The 0-100 score is computed in code from those verdicts, not by the model.
+5. Fact-checker verifies every claim against its cited source and removes unsupported ones.
+6. Outreach agent drafts personalised messages. Nothing is sent until a human clicks Approve; n8n then emails it via Gmail, only to allow-listed inboxes.
+
+Trust and reliability: blind screening, enforced citations, a separate fact-check pass, graceful failure per candidate, and prompt-injection resistance. 46 automated tests run in CI. Our eval harness has 8 labelled cases (verdict accuracy 100%, false "met" rate 0%) and a bias test with 6 names and genders: 0.0 points of score difference. The latest eval run used the rule-based agents, since we had no LLM key.
+
+Built with Python, FastAPI, Pydantic, Next.js, Crustdata, Olostep, GitHub API, n8n and SQLite. It works with Claude or any OpenAI-compatible model (Gemini, Groq), and falls back to deterministic rule-based agents with no key, so anyone can run it from the README.

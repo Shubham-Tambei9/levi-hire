@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Levi Hire · Pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #07070b; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #e9e9f1;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 64px 80px; position: relative; overflow: hidden;
+           page-break-after: always; break-after: page;
+           background: radial-gradient(900px 500px at 85% -10%, rgba(124,92,255,.20), transparent 60%),
+                       radial-gradient(700px 420px at -10% 110%, rgba(56,189,248,.12), transparent 60%), #07070b; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #a596ff; font-weight: 600; }
+  h1 { font-size: 76px; line-height: 1.02; font-weight: 700; letter-spacing: -.02em; margin-top: 18px; }
+  h2 { font-size: 46px; line-height: 1.1; font-weight: 700; letter-spacing: -.015em; margin-top: 14px; max-width: 1060px; }
+  .lead { font-size: 25px; line-height: 1.45; color: #b9b9c9; margin-top: 22px; max-width: 980px; }
+  .grad { background: linear-gradient(90deg, #b8a8ff, #6ee7f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 34px; display: flex; justify-content: space-between;
+          font-size: 14px; color: #6c6c80; }
+  .grid { display: grid; gap: 20px; margin-top: 40px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .card { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 24px 26px; }
+  .card h3 { font-size: 21px; font-weight: 650; color: #f2f2f8; }
+  .card p { font-size: 17px; line-height: 1.45; color: #a9a9bb; margin-top: 8px; }
+  .num { font-size: 50px; font-weight: 700; letter-spacing: -.02em; }
+  .pill { display: inline-block; padding: 7px 14px; border-radius: 999px; font-size: 15px; margin: 0 8px 10px 0;
+          background: rgba(165,150,255,.10); border: 1px solid rgba(165,150,255,.28); color: #d4ccff; }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin-top: 44px; }
+  .step { flex: 1; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.10); border-radius: 16px; padding: 18px 16px; }
+  .step .n { font-size: 13px; color: #a596ff; font-weight: 700; letter-spacing: .12em; }
+  .step h3 { font-size: 19px; margin-top: 6px; }
+  .step p { font-size: 14.5px; line-height: 1.4; color: #a3a3b6; margin-top: 8px; }
+  .arrow { align-self: center; color: #5b5b70; font-size: 22px; }
+  .human { border-color: rgba(110,231,249,.45); background: rgba(110,231,249,.06); }
+  table { width: 100%; border-collapse: collapse; margin-top: 30px; font-size: 19px; }
+  td { padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  td:last-child { text-align: right; font-weight: 650; color: #f2f2f8; }
+  td:first-child { color: #b9b9c9; }
+  .note { font-size: 15px; color: #7d7d92; margin-top: 16px; }
+  ul.clean { list-style: none; margin-top: 26px; }
+  ul.clean li { font-size: 22px; line-height: 1.45; color: #c9c9d8; padding-left: 28px; position: relative; margin-bottom: 12px; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 13px; width: 10px; height: 10px; border-radius: 3px;
+                        background: linear-gradient(135deg, #a596ff, #6ee7f9); }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide">
+  <div class="kicker">Homingo Hackathon · Edition 01 · Agents track · A2</div>
+  <h1 style="margin-top:150px">Levi <span class="grad">Hire</span></h1>
+  <p class="lead" style="font-size:30px">An agent-run recruiting firm for startups and small businesses in India.
+  Agents do the agency's whole job. Humans approve only the judgment calls.</p>
+  <div class="foot"><span>Team Levi</span><span>github.com/Shubham-Tambei9/levi-hire</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>Small companies can't afford a recruiter, so founders do the hiring themselves</h2>
+  <div class="grid g3">
+    <div class="card"><h3>No agency budget</h3><p>Recruitment agencies charge a share of the new hire's salary. A 20-person startup can't pay that for every role.</p></div>
+    <div class="card"><h3>No time</h3><p>The founder writes the post, reads every résumé and chases candidates, on top of running the company.</p></div>
+    <div class="card"><h3>No signal</h3><p>Hundreds of applications, keyword-matched or judged by gut feel. Good people are missed and bias creeps in.</p></div>
+  </div>
+  <p class="lead" style="font-size:22px;margin-top:36px">What's missing is not another job board. It's someone who does the <b style="color:#fff">work</b> of a recruiter: find, research, screen, verify and reach out.</p>
+  <div class="foot"><span>Levi Hire</span><span>2</span></div>
+</section>
+
+<!-- 3. Solution -->
+<section class="slide">
+  <div class="kicker">What we built</div>
+  <h2>Describe the role in plain English. A team of agents returns a <span class="grad">shortlist backed by evidence</span>.</h2>
+  <div class="grid g2" style="margin-top:44px">
+    <div class="card"><h3>In</h3><p style="font-size:19px">"We're a 20-person fintech in Pune. We need a backend engineer with 3-8 years of Python and Django. PostgreSQL, AWS and Docker are a plus."</p></div>
+    <div class="card"><h3>Out, about a minute later</h3><p style="font-size:19px">Real candidates ranked 0-100, every verdict citing its source, unsupported claims removed, and personalised outreach waiting for one click of approval.</p></div>
+  </div>
+  <div style="margin-top:34px">
+    <span class="pill">33 tech roles</span><span class="pill">Live candidate data</span><span class="pill">Blind, cited screening</span>
+    <span class="pill">Fact-checked claims</span><span class="pill">Human-approved outreach</span><span class="pill">Evals + bias test</span>
+  </div>
+  <div class="foot"><span>Levi Hire</span><span>3</span></div>
+</section>
+
+<!-- 4. How it works -->
+<section class="slide">
+  <div class="kicker">How it works</div>
+  <h2>Six agents, one pipeline, one human checkpoint</h2>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><h3>Intake</h3><p>Brief → typed role spec: must-haves, nice-to-haves, city, years</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">02</div><h3>Sourcing</h3><p>Crustdata people search, cached so repeats cost nothing</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">03</div><h3>Research</h3><p>Profile, GitHub repos, portfolios scraped with Olostep. Names removed</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">04</div><h3>Screening</h3><p>Each criterion met / partial / not evidenced, with citations</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">05</div><h3>Fact-check</h3><p>A second pass verifies every claim against its source</p></div>
+    <div class="arrow">›</div>
+    <div class="step human"><div class="n">06</div><h3>Outreach</h3><p>Drafts wait for a human to approve → n8n sends via Gmail</p></div>
+  </div>
+  <p class="lead" style="font-size:20px;margin-top:34px">Plain-Python orchestrator with typed outputs (Pydantic). Runs on Claude or any OpenAI-compatible model (Gemini, Groq), and on deterministic rule-based agents when no model key is set. A live progress view streams each step to the web app.</p>
+  <div class="foot"><span>Levi Hire</span><span>4</span></div>
+</section>
+
+<!-- 5. Trust -->
+<section class="slide">
+  <div class="kicker">Why you can trust the shortlist</div>
+  <h2>Guardrails are in the code, not just in the prompt</h2>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card"><h3>Blind screening</h3><p>The screener never sees a name; evidence is written without it.</p></div>
+    <div class="card"><h3>Score computed in code</h3><p>Weighted sum of verdicts: must-haves ×3, experience ×2, location and nice-to-haves ×1.</p></div>
+    <div class="card"><h3>Citations enforced</h3><p>A "met" verdict with no valid evidence ID is downgraded automatically.</p></div>
+    <div class="card"><h3>Separate fact-checker</h3><p>Claims not found in the cited source are removed before you see them.</p></div>
+    <div class="card"><h3>Graceful failure</h3><p>One candidate or source failing never stops the run; it is recorded and shown.</p></div>
+    <div class="card"><h3>Human approval + allowlist</h3><p>Nothing is sent without a click, and only to approved inboxes.</p></div>
+  </div>
+  <div class="foot"><span>Levi Hire</span><span>5</span></div>
+</section>
+
+<!-- 6. Results -->
+<section class="slide">
+  <div class="kicker">Reliability and evaluation</div>
+  <h2>We measure it, including for bias</h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:48px">
+    <table>
+      <tr><td>Criterion verdict accuracy (8 labelled cases)</td><td>100%</td></tr>
+      <tr><td>False "met" rate (skill claimed without evidence)</td><td>0%</td></tr>
+      <tr><td>Claims supported after fact-check</td><td>35 / 36</td></tr>
+      <tr><td>Prompt-injection portfolio resisted</td><td>Yes</td></tr>
+      <tr><td>Score spread across 6 names and genders</td><td>0.0 pts</td></tr>
+    </table>
+    <div class="grid" style="margin-top:30px;gap:16px">
+      <div class="card"><div class="num grad">46</div><p>automated tests, run in CI on every push, no keys or credits needed</p></div>
+      <div class="card"><div class="num grad">100 → 0</div><p>scores rank candidates as a recruiter would: all skills 100, core only 82, extras only 46, wrong stack 0</p></div>
+    </div>
+  </div>
+  <p class="note">The latest eval run used the rule-based agents (no LLM key during the hackathon). It tests the guardrails, scoring and fact-checker; rerun with a key to measure a model.</p>
+  <div class="foot"><span>Levi Hire</span><span>6</span></div>
+</section>
+
+<!-- 7. Stack -->
+<section class="slide">
+  <div class="kicker">Built with</div>
+  <h2>Real data, real actions</h2>
+  <div class="grid g2" style="margin-top:36px">
+    <div class="card"><h3>Crustdata</h3><p>Live people search for sourcing, with GitHub and website links per candidate.</p></div>
+    <div class="card"><h3>Olostep</h3><p>Scrapes candidate portfolios and personal sites into citable evidence.</p></div>
+    <div class="card"><h3>n8n</h3><p>Approved outreach → webhook → Gmail. We tested it end to end.</p></div>
+    <div class="card"><h3>Stack</h3><p>Python · FastAPI · Pydantic · SQLite · Next.js · Tailwind · GitHub API · pytest · Claude or Gemini/Groq</p></div>
+  </div>
+  <div class="foot"><span>Levi Hire</span><span>7</span></div>
+</section>
+
+<!-- 8. Next -->
+<section class="slide">
+  <div class="kicker">What's next</div>
+  <h2>From shortlist to hire</h2>
+  <ul class="clean">
+    <li>Reply handling: an agent reads candidate replies and books the first call on the calendar</li>
+    <li>Interview kits generated from each candidate's evidence gaps</li>
+    <li>Non-tech roles (sales, operations, finance) with role-specific rubrics</li>
+    <li>Larger labelled eval set, run against each model before every release</li>
+  </ul>
+  <p class="lead" style="font-size:24px;margin-top:30px">Try it: <span class="grad" style="font-weight:650">github.com/Shubham-Tambei9/levi-hire</span>. Runs from the README with no keys.</p>
+  <div class="foot"><span>Team Levi · Homingo Hackathon 2026</span><span>8</span></div>
+</section>
+
+</body>
+</html>
