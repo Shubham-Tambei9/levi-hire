@@ -21,8 +21,6 @@ export function Nav() {
     api.health().then(setHealth).catch(() => setOffline(true));
   }, []);
 
-  const demo = health && (health.demo.sourcing || health.demo.agents);
-
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-xl print:hidden">
       <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -56,17 +54,24 @@ export function Nav() {
             <span className="flex items-center gap-2 text-rose-300" title="Start the backend: uv run uvicorn app.main:app --port 8000">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-400" /> API offline
             </span>
-          ) : demo ? (
-            <span
-              className="flex items-center gap-2 text-amber-200"
-              title="Fictional candidates and rule-based stand-ins for the agents. Add API keys to backend/.env to go live."
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse-dot" /> Demo mode
-            </span>
           ) : health ? (
-            <span className="flex items-center gap-2 text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live
-            </span>
+            <>
+              <span
+                className={cx("flex items-center gap-2", health.demo.sourcing ? "text-amber-200" : "text-emerald-300")}
+                title={health.demo.sourcing ? "Fictional sample candidates. Add CRUSTDATA_API_KEY to go live." : "Real candidates from Crustdata"}
+              >
+                <span className={cx("h-1.5 w-1.5 rounded-full", health.demo.sourcing ? "bg-amber-300 animate-pulse-dot" : "bg-emerald-400")} />
+                {health.demo.sourcing ? "Demo data" : "Live data"}
+              </span>
+              <span className="text-faint">·</span>
+              <span
+                className={cx("flex items-center gap-2", health.demo.agents ? "text-amber-200" : "text-emerald-300")}
+                title={health.demo.agents ? "Rule-based stand-ins for the agents. Add LLM_API_KEY (Gemini) or ANTHROPIC_API_KEY." : `Agents run on ${health.llm?.name}`}
+              >
+                <span className={cx("h-1.5 w-1.5 rounded-full", health.demo.agents ? "bg-amber-300 animate-pulse-dot" : "bg-emerald-400")} />
+                {health.demo.agents ? "AI: rule-based" : `AI: ${health.llm?.name}`}
+              </span>
+            </>
           ) : null}
         </div>
       </nav>

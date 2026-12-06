@@ -47,7 +47,7 @@ export default function EvalsPage() {
           {res && !res.available && (
             <Panel className="p-6">
               <p className="font-semibold">No results yet</p>
-              <p className="mt-1 text-sm text-muted">Run the suite from <code className="font-mono text-xs">backend/</code> once a Claude key is set:</p>
+              <p className="mt-1 text-sm text-muted">Run the suite from <code className="font-mono text-xs">backend/</code> once an AI key (Claude or Gemini) is set:</p>
               <pre className="mt-4 overflow-x-auto rounded-xl border border-line bg-black/60 px-4 py-3 font-mono text-xs text-cyan-200">
                 $ uv run python -m evals.run_evals --suite all
               </pre>

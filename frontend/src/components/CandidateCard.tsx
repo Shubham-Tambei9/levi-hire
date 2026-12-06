@@ -44,6 +44,66 @@ function EvidencePill({ id, onClick, active }: { id: string; onClick: () => void
   );
 }
 
+type RoleLike = { title?: string | null; company?: string | null; start_date?: string | null; end_date?: string | null };
+
+function months(r: RoleLike): number {
+  if (!r.start_date) return 0;
+  const s = new Date(r.start_date);
+  const e = r.end_date ? new Date(r.end_date) : new Date();
+  return Math.max(0, (e.getFullYear() - s.getFullYear()) * 12 + e.getMonth() - s.getMonth());
+}
+
+function tenure(m: number): string {
+  const y = Math.floor(m / 12), mo = m % 12;
+  return [y && `${y} yr${y > 1 ? "s" : ""}`, mo && `${mo} mo`].filter(Boolean).join(" ") || "< 1 mo";
+}
+
+const fmt = (d?: string | null) => (d ? new Date(d).toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : "Present");
+
+/** Career timeline and education straight from the Crustdata profile. */
+function CareerPanel({ c }: { c: ScreenedCandidate["candidate"] }) {
+  const roles: (RoleLike & { current: boolean })[] = [
+    ...c.current_roles.map((r) => ({ ...r, current: true })),
+    ...c.past_roles.map((r) => ({ ...r, current: false })),
+  ];
+  if (roles.length === 0 && c.education.length === 0) return null;
+  const total = roles.reduce((n, r) => n + months(r), 0);
+  return (
+    <Panel className="p-6">
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <Eyebrow>Career</Eyebrow>
+        <span className="flex items-center gap-2">
+          {total > 0 && <Chip tone="cyan"><Timer className="h-3.5 w-3.5" />{tenure(total)} total</Chip>}
+          <Chip><Database className="h-3.5 w-3.5" />{c.source === "crustdata" ? "Crustdata" : "Demo"}</Chip>
+        </span>
+      </div>
+      <ol className="relative space-y-4 border-l border-line pl-5">
+        {roles.map((r, i) => (
+          <li key={i} className="relative">
+            <span className={cx("absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg,#09090b)]", r.current ? "bg-emerald-400" : "bg-zinc-600")} />
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <p className="text-sm font-medium text-zinc-100">{r.title}{r.company && <span className="text-muted"> · {r.company}</span>}</p>
+              <p className="font-mono text-[11px] text-faint">{fmt(r.start_date)} – {fmt(r.end_date)}{r.start_date && ` · ${tenure(months(r))}`}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {c.education.length > 0 && (
+        <div className="mt-5 border-t border-line pt-4">
+          <Eyebrow className="mb-2">Education</Eyebrow>
+          <ul className="space-y-1">
+            {c.education.map((e, i) => (
+              <li key={i} className="text-sm text-zinc-300">
+                {e.school}{(e.degree || e.field_of_study) && <span className="text-muted"> · {[e.degree, e.field_of_study].filter(Boolean).join(", ")}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
 /** Full detail for one screened candidate, shown in the right-hand pane. */
 export function CandidateDetail({
   sc, rank, criteria, outreach, defaultRecipient, onOutreachChange,
@@ -122,6 +182,8 @@ export function CandidateDetail({
           <Chip>{sc.evidence.length} source{sc.evidence.length === 1 ? "" : "s"}</Chip>
         </div>
       </Panel>
+
+      <CareerPanel c={c} />
 
       {/* Requirements */}
       <Panel className="p-6">

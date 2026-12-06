@@ -1,0 +1,75 @@
+{
+  "name": "Levi Hire - Approved outreach",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "levi-outreach",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b1f0a001-0000-4000-8000-000000000001",
+      "name": "Approved outreach (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "levi-outreach"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.to_email }}",
+        "subject": "={{ $json.body.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body.body }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "b1f0a001-0000-4000-8000-000000000002",
+      "name": "Send email (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "url", "value": "" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Outreach log" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "outreach_id": "={{ $('Approved outreach (webhook)').item.json.body.outreach_id }}",
+            "candidate_name": "={{ $('Approved outreach (webhook)').item.json.body.candidate_name }}",
+            "subject": "={{ $('Approved outreach (webhook)').item.json.body.subject }}",
+            "approved_by": "={{ $('Approved outreach (webhook)').item.json.body.approved_by }}",
+            "sent_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "b1f0a001-0000-4000-8000-000000000003",
+      "name": "Log to sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"sent\", \"outreach_id\": $('Approved outreach (webhook)').item.json.body.outreach_id } }}",
+        "options": {}
+      },
+      "id": "b1f0a001-0000-4000-8000-000000000004",
+      "name": "Respond: sent",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 0]
+    }
+  ],
+  "connections": {
+    "Approved outreach (webhook)": { "main": [[{ "node": "Send email (Gmail)", "type": "main", "index": 0 }]] },
+    "Send email (Gmail)": { "main": [[{ "node": "Log to sheet", "type": "main", "index": 0 }]] },
+    "Log to sheet": { "main": [[{ "node": "Respond: sent", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

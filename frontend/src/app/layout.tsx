@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="mt-24 border-t border-line print:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>Levi Hire · Team Levi · Homingo Hackathon 2026</p>
-            <p>Claude · Crustdata · Olostep · n8n</p>
+            <p>Crustdata · Olostep · GitHub · n8n</p>
           </div>
         </footer>
       </body>

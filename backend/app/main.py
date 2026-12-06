@@ -74,6 +74,12 @@ def health() -> dict:
         },
         "demo": {"sourcing": s.demo_sourcer, "agents": s.demo_llm},
         "models": {"screening": s.model_screening, "factcheck": s.model_factcheck},
+        # Which AI runs the agents, for the UI badge: claude / gemini / groq / ... / rule-based
+        "llm": {
+            "provider": s.llm_provider or "rule-based",
+            "name": "Claude" if s.llm_provider == "anthropic"
+            else (s.llm_model if s.llm_provider else "Rule-based stand-ins"),
+        },
         "allowed_recipients": sorted(s.allowed_recipients),
     }
 

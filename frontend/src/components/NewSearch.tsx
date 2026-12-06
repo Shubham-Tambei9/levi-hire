@@ -22,6 +22,21 @@ const EXAMPLES = [
     brief:
       "Logistics company looking for a data engineer with 4+ years of Python and SQL, Kafka experience preferred. Remote within India is fine.",
   },
+  {
+    label: "Product designer · Mumbai",
+    brief:
+      "Consumer app startup in Mumbai hiring a product designer, 2-6 years, strong in Figma and user research. Mobile app experience is a plus. Hybrid, 15-25 LPA.",
+  },
+  {
+    label: "Sales manager · Delhi",
+    brief:
+      "B2B SaaS company in Delhi NCR needs a sales manager with 5+ years selling software to SMBs. CRM experience (HubSpot or Salesforce) required, team handling a plus.",
+  },
+  {
+    label: "Accountant · Hyderabad",
+    brief:
+      "Small manufacturing business in Hyderabad hiring an accountant, 3-7 years, Tally and GST filing required. CA Inter preferred. On-site.",
+  },
 ];
 
 export function NewSearch() {

@@ -128,6 +128,7 @@ export interface Health {
   configured: Record<"anthropic" | "crustdata" | "olostep" | "n8n", boolean>;
   demo: { sourcing: boolean; agents: boolean };
   models: { screening: string; factcheck: string };
+  llm: { provider: "anthropic" | "openai_compat" | "rule-based"; name: string };
   allowed_recipients: string[];
 }
 

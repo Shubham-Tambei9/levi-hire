@@ -21,7 +21,16 @@ POSTs it to an n8n webhook, and n8n sends the email, logs it, and notifies the h
 `to_email` is always one of your own test inboxes: the backend refuses any address not in
 `OUTREACH_ALLOWED_RECIPIENTS`.
 
-## Build the workflow (n8n Cloud, about 10 minutes)
+## Quick start: import the ready-made workflow (about 3 minutes)
+
+1. In n8n: **Workflows → ⋯ → Import from File** → pick `automation/outreach.json`.
+2. Open **Send email (Gmail)** and connect your Gmail credential.
+3. Open **Log to sheet**: connect Google Sheets and paste the URL of a sheet that has a tab
+   `Outreach log` with columns `outreach_id, candidate_name, subject, approved_by, sent_at`.
+   (Or delete this node and connect Gmail straight to **Respond: sent**.)
+4. **Activate** the workflow and copy the webhook node's **Production URL** into `backend/.env`.
+
+## Build the workflow by hand (n8n Cloud, about 10 minutes)
 
 1. **Webhook** node: method `POST`, path `levi-outreach`, respond "When last node finishes".
 2. **Gmail** node (Send a message): To `{{ $json.body.to_email }}`, Subject `{{ $json.body.subject }}`,

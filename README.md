@@ -7,7 +7,7 @@ Small companies can't afford recruitment agencies, so hiring falls on founders w
 Levi Hire does the agency's whole job, from "here's the role" to a shortlist backed by evidence and
 outreach ready to send. A human approves only the decisions that need judgment.
 
-> Status: in active development (build phase, 21 Nov – 6 Dec 2026).
+> Status: submitted for Homingo Hackathon Edition 01 (6 Dec 2026). Runs in demo mode with no keys; add keys in `backend/.env` for live data.
 
 ## How it works
 

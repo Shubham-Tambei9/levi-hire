@@ -23,6 +23,19 @@ class Settings(BaseSettings):
     model_factcheck: str = "claude-opus-5-5"
     model_outreach: str = "claude-opus-5-5"
 
+    # --- LLM (any OpenAI-compatible API: Gemini free tier, Groq, OpenRouter, ...) ---
+    # Used when LLM_API_KEY is set and no Anthropic key is. Defaults target Google Gemini.
+    llm_api_key: str | None = None
+    llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
+    llm_model: str = "gemini-2.5-flash"
+    llm_model_fast: str | None = None  # optional cheaper model for the fact-checker
+
+    @property
+    def llm_provider(self) -> str | None:
+        if self.anthropic_api_key:
+            return "anthropic"
+        return "openai_compat" if self.llm_api_key else None
+
     # --- Partner data APIs ---
     crustdata_api_key: str | None = None
     crustdata_base_url: str = "https://api.crustdata.com"
@@ -53,7 +66,7 @@ class Settings(BaseSettings):
 
     @property
     def demo_llm(self) -> bool:
-        return self.demo_mode is True or (self.demo_mode is None and not self.anthropic_api_key)
+        return self.demo_mode is True or (self.demo_mode is None and self.llm_provider is None)
 
     DEMO_RECIPIENT: ClassVar[str] = "demo@example.com"
 
