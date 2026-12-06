@@ -1,7 +1,7 @@
 # Levi Hire
 
 **An agent-run recruiting firm for startups and small businesses in India.**
-Homingo Hackathon, Edition 01 · Agents track · Problem statement A2 ("The full-stack AI firm") · Team Levi
+Homingo Hackathon, Edition 01 · Agents track · Problem statement A2 ("The full-stack AI firm") · Team Levi: Shubham Tambe & Siddharth Vaskar
 
 Small companies can't afford recruitment agencies, so hiring falls on founders who have no time for it.
 Levi Hire does the agency's whole job, from "here's the role" to a shortlist backed by evidence and
